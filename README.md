@@ -6,15 +6,35 @@
 
 *An agent skill for award presentations, from evidence and storytelling to editable PowerPoint slides.*
 
-[快速开始](#快速开始) · [使用示例](#使用示例) · [更多案例](#更多案例) · [搭配工具](#搭配工具) · [更新日志](CHANGELOG.md)
+[成品正文](#成品正文) · [制作对照](#制作对照) · [快速开始](#快速开始) · [使用示例](#使用示例) · [更多案例](#更多案例) · [搭配工具](#搭配工具) · [更新日志](CHANGELOG.md)
 
-| 《在彼此的故事里》 · 章名初稿 | 同一章节 · 润色后 |
+## 成品正文
+
+《在彼此的故事里》是一场班集体评优答辩。下面六页选自可编辑 PPTX 成稿，点击图片可放大。
+
+| 学风共进 · 趋势与个人故事 | 日常群像 · 引语与照片拼贴 |
 | :---: | :---: |
-| [![左下角花枝和中央章名，章序置于标题上方](examples/chapter-before.jpg)](examples/chapter-before.jpg) | [![章序移入书签，题签承托章名，副标题下方展开书页](examples/chapter-after.jpg)](examples/chapter-after.jpg) |
+| [![两张图表呈现三年变化，右侧讲同学互助的故事](examples/story-progress.jpg)](examples/story-progress.jpg) | [![夕阳与日常照片围绕一段访谈原话展开](examples/story-life.jpg)](examples/story-life.jpg) |
+| **各有所成 · 总量与年度明细** | **科创求索 · 成果分级与代表项目** |
+| [![上方突出总人次和金额，下方按学年对齐明细，右侧展示证书带](examples/story-scholarships.jpg)](examples/story-scholarships.jpg) | [![左侧为分级统计与重点奖项，中间为代表项目，右侧按赛事列出获奖人数](examples/story-competitions.jpg)](examples/story-competitions.jpg) |
+| **工坊建设 · 逐项聚焦与现场特写** | **育新实践 · 培养路径与成果** |
+| [![三项工作中高亮器材与动手，主图与招新照片叠放](examples/story-workshop.jpg)](examples/story-workshop.jpg) | [![宣讲组队、导师答疑和动手训练串起培养过程，下方展示竞赛成果](examples/story-training.jpg)](examples/story-training.jpg) |
 
-这场班级答辩把三章串成了一个故事，**彼此看见 → 相携成章 → 留有回响**。初稿里的“彼此看见”有意境，评委还得等讲者解释这一章讲什么。第二版补上“以真诚凝聚你我，以同心涵养班风”，把章序放进书签，让翻开的书页接住整套稿的主题。
+“学风共进”左边的折线图和柱状图是两个 PowerPoint 原生图表。“各有所成”把年度明细放在一张原生表格里，证书带单独移动。改数字、换图片时可以分别处理。
 
-这两张图来自同一份答辩的不同制作阶段。换一个项目，可以沿用“章名点题、副标题交代内容”的做法，另选适合自己的画面。
+> 公开展示版裁切了部分照片，姓名已匿名，证书用示意图替代。静态导出时替换了部分标题字体，微调了底色和装饰。奖学金金额按表内三个学年的合计展示。
+
+## 制作对照
+
+**同一个章名，怎样让评委看懂接下来要讲什么？**
+
+| ① ImageGen 设计稿 | ② HTML 预览关键帧 |
+| :---: | :---: |
+| [![设计稿以双色书法字和弧形笔触确定视觉方向](examples/chapter-design.png)](examples/chapter-design.png) | [![HTML 预览展示章序、标题、弧线和花枝的层次](examples/chapter-html.png)](examples/chapter-html.png) |
+| **③ PPT 初稿** | **④ PPT 润色稿** |
+| [![初稿保留花枝和中央章名，章序置于标题上方](examples/chapter-before.jpg)](examples/chapter-before.jpg) | [![章序移入书签，题签承托章名，副标题下方展开书页](examples/chapter-after.jpg)](examples/chapter-after.jpg) |
+
+“彼此看见”是第一章的名字。润色时补上“以真诚凝聚你我，以同心涵养班风”，把这一章要讲的内容说清楚。章序移到书签上，展开的书页呼应整场答辩的题目。
 
 ## 快速开始
 

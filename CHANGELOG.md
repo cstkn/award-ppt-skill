@@ -2,6 +2,10 @@
 
 这里记录影响使用方式、制作效果和兼容性的变化。[返回使用指南](README.md)
 
+## 2026-12-12 · 案例更新
+
+- README 新增[六张脱敏正文页](README.md#成品正文)和[同一章节的四阶段对照](README.md#制作对照)。图片保存在 `examples/`，无需重新安装 Skill。
+
 ## 2.0.0 · 2026-12-12
 
 项目更名为 AwardSlide，仓库为 `cstkn/award-ppt-skill`。安装后使用 `$award-ppt` 调用。
