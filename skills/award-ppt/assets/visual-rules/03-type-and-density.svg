@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2032" height="900" viewBox="0 0 2032 900"><title>文字角色与有效密度正反示例</title><rect width="100%" height="100%" fill="white"/>
+<text x="32" y="48.239999999999995" font-family="Heiti SC" font-size="36" font-weight="400" fill="#20364B">03  正文不是同一字号，大数字也不是标题</text>
+<text x="32" y="85.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#526476">对比同样的示意信息：普通正文、强调结果、数字、单位、图注分别设计。</text>
+<text x="32" y="126.0" font-family="Heiti SC" font-size="25" font-weight="400" fill="#286B54">正样本：保留规则与有效内容</text>
+<text x="1040" y="126.0" font-family="Heiti SC" font-size="25" font-weight="400" fill="#A23F3C">负样本：观察问题，不照搬</text>
+<rect x="32" y="150" width="960" height="540" fill="#F4F6F9" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="49" y="167" width="926" height="506" fill="#F4F6F9" stroke="#315C7B" stroke-width="3"/>
+<text x="68" y="198.8" font-family="Heiti SC" font-size="20" font-weight="400" fill="#526476">起步  |  协作  |  成果</text>
+<line x1="152" y1="209" x2="196" y2="209" stroke="#9B5538" stroke-width="3"/>
+<text x="797" y="203.04" font-family="HYChengXingJ" font-size="31" font-weight="400" fill="#20364B">实践成果</text>
+<line x1="64" y1="222" x2="960" y2="222" stroke="#315C7B" stroke-width="2"/>
+<text x="71" y="305.88" font-family="Arial" font-size="82" font-weight="700" fill="#9B5538">36</text>
+<text x="175" y="297.68" font-family="Heiti SC" font-size="27" font-weight="400" fill="#20364B">项</text>
+<text x="234" y="266.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">年度实践成果</text>
+<text x="234" y="308.32" font-family="Songti SC" font-size="23" font-weight="400" fill="#20364B">协作完成调研与作品制作</text>
+<text x="634" y="259.96" font-family="Heiti SC" font-size="19" font-weight="400" fill="#20364B">国家级</text>
+<rect x="702" y="246" width="117" height="16" fill="#315C7B" stroke="none" stroke-width="1"/>
+<text x="911" y="261.64" font-family="Arial" font-size="21" font-weight="700" fill="#20364B">9</text>
+<text x="634" y="288.96" font-family="Heiti SC" font-size="19" font-weight="400" fill="#20364B">省部级</text>
+<rect x="702" y="275" width="195" height="16" fill="#9B5538" stroke="none" stroke-width="1"/>
+<text x="911" y="290.64" font-family="Arial" font-size="21" font-weight="700" fill="#20364B">15</text>
+<text x="634" y="317.96" font-family="Heiti SC" font-size="19" font-weight="400" fill="#20364B">校级</text>
+<rect x="702" y="304" width="156" height="16" fill="#315C7B" stroke="none" stroke-width="1"/>
+<text x="911" y="319.64" font-family="Arial" font-size="21" font-weight="700" fill="#20364B">12</text>
+<line x1="64" y1="340" x2="960" y2="340" stroke="#A4B1BE" stroke-width="1"/>
+<rect x="68" y="358" width="250" height="189" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="80" y1="376" x2="306" y2="376" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="80" y1="394" x2="306" y2="394" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="80" y1="412" x2="306" y2="412" stroke="#B6C3D0" stroke-width="2"/>
+<text x="82" y="530.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">主证据</text>
+<rect x="330" y="358" width="224" height="189" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="342" y1="376" x2="542" y2="376" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="342" y1="394" x2="542" y2="394" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="342" y1="412" x2="542" y2="412" stroke="#B6C3D0" stroke-width="2"/>
+<text x="344" y="530.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">辅助证据</text>
+<rect x="68" y="558" width="486" height="94" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="80" y1="576" x2="542" y2="576" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="80" y1="594" x2="542" y2="594" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="80" y1="612" x2="542" y2="612" stroke="#B6C3D0" stroke-width="2"/>
+<text x="82" y="635.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">实践照片与图注</text>
+<text x="579" y="386.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">竞赛项目 A</text>
+<text x="824" y="387.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#9B5538">一等奖</text>
+<line x1="578" y1="418" x2="956" y2="418" stroke="#C6CFD9" stroke-width="1"/>
+<text x="579" y="461.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">竞赛项目 B</text>
+<text x="824" y="462.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#9B5538">二等奖</text>
+<line x1="578" y1="493" x2="956" y2="493" stroke="#C6CFD9" stroke-width="1"/>
+<text x="579" y="536.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">协作项目 C</text>
+<text x="824" y="537.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#9B5538">优秀成果</text>
+<line x1="578" y1="568" x2="956" y2="568" stroke="#C6CFD9" stroke-width="1"/>
+<text x="579" y="611.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">培养项目 D</text>
+<text x="824" y="612.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#9B5538">结项</text>
+<line x1="578" y1="643" x2="956" y2="643" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="1040" y="150" width="960" height="540" fill="#F4F6F9" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="1042" y="152" width="956" height="536" fill="#F4F6F9" stroke="#DFE5EC" stroke-width="1"/>
+<text x="1080" y="207.2" font-family="HYChengXingJ" font-size="30" font-weight="400" fill="#20364B">实践成果</text>
+<text x="1080" y="262.12" font-family="Songti SC" font-size="18" font-weight="400" fill="#20364B">年度实践成果36项。国家级9项，省部级15项，校级12项。</text>
+<text x="1080" y="295.12" font-family="Songti SC" font-size="18" font-weight="400" fill="#20364B">竞赛项目A一等奖，项目B二等奖，协作项目C优秀成果。</text>
+<text x="1080" y="328.12" font-family="Songti SC" font-size="18" font-weight="400" fill="#20364B">培养项目D已结项。根据资料统计显示，历史成果分别展示。</text>
+<rect x="1080" y="365" width="330" height="160" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="1092" y1="383" x2="1398" y2="383" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="1092" y1="401" x2="1398" y2="401" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="1092" y1="419" x2="1398" y2="419" stroke="#B6C3D0" stroke-width="2"/>
+<text x="1094" y="508.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">证据被缩小</text>
+<rect x="1428" y="365" width="240" height="160" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="1440" y1="383" x2="1656" y2="383" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="1440" y1="401" x2="1656" y2="401" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="1440" y1="419" x2="1656" y2="419" stroke="#B6C3D0" stroke-width="2"/>
+<text x="1442" y="508.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">照片被缩小</text>
+<text x="1080" y="561.44" font-family="Songti SC" font-size="16" font-weight="400" fill="#20364B">说明文字和过程约束不断追加，但无法替代成果的清楚呈现。</text>
+<text x="1080" y="609.92" font-family="Songti SC" font-size="13" font-weight="400" fill="#20364B">这里再放入一行更小的解释文字，凑出“内容很多”的错觉。</text>
+<text x="32" y="738.68" font-family="Heiti SC" font-size="27" font-weight="400" fill="#286B54">36 可以比页标题大；单位紧邻，普通正文稳定。</text>
+<text x="1040" y="738.68" font-family="Heiti SC" font-size="27" font-weight="400" fill="#A23F3C">所有内容一律小字号，成果没有重点。</text>
+<text x="32" y="785.0" font-family="Songti SC" font-size="25" font-weight="400" fill="#20364B">强调结果用字号／字重／颜色，不重复堆叠。</text>
+<text x="1040" y="785.0" font-family="Songti SC" font-size="25" font-weight="400" fill="#20364B">无效解释与脚注占空间，信息密度并未提高。</text>
+<text x="32" y="847.0" font-family="Heiti SC" font-size="25" font-weight="400" fill="#526476">字号表是起点而非死值；正文是否可读、重点是否清楚、真实证据是否充足，决定最终安排。</text>
+</svg>

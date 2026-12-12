@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2032" height="1900" viewBox="0 0 2032 1900"><title>页型与装饰层级正反示例</title><rect width="100%" height="100%" fill="white"/>
+<text x="32" y="48.239999999999995" font-family="Heiti SC" font-size="36" font-weight="400" fill="#20364B">01  同一份 PPT：标题有级序，装饰有繁简</text>
+<text x="32" y="85.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#526476">各页同尺寸；示意内容不代表实际班级或成果。左列先看标题字高，再看装饰递减。</text>
+<text x="32" y="126.0" font-family="Heiti SC" font-size="25" font-weight="400" fill="#286B54">正样本：保留规则与有效内容</text>
+<text x="1040" y="126.0" font-family="Heiti SC" font-size="25" font-weight="400" fill="#A23F3C">负样本：观察问题，不照搬</text>
+<rect x="32" y="150" width="960" height="540" fill="#F4F6F9" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="49" y="167" width="926" height="506" fill="#F4F6F9" stroke="#315C7B" stroke-width="3"/>
+<ellipse cx="124.5" cy="206.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="752" y1="635" x2="957" y2="605" stroke="#DDE5ED" stroke-width="2"/>
+<ellipse cx="136.5" cy="218.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="752" y1="623" x2="957" y2="593" stroke="#DDE5ED" stroke-width="2"/>
+<ellipse cx="148.5" cy="230.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="752" y1="611" x2="957" y2="581" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="872" y1="175" x2="962" y2="270" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="886" y1="175" x2="962" y2="282" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="900" y1="175" x2="962" y2="294" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="914" y1="175" x2="962" y2="306" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="928" y1="175" x2="962" y2="318" stroke="#DDE5ED" stroke-width="3"/>
+<text x="130" y="350.0" font-family="HYChengXingJ" font-size="100" font-weight="400" fill="#315C7B">同心同行</text>
+<text x="340" y="468.0" font-family="HYChengXingJ" font-size="100" font-weight="400" fill="#9B5538">共创成长</text>
+<text x="260" y="579.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">某学院 · 某团队评优答辩</text>
+<rect x="1040" y="150" width="960" height="540" fill="#F4F6F9" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="1042" y="152" width="956" height="536" fill="#F4F6F9" stroke="#DFE5EC" stroke-width="1"/>
+<ellipse cx="1132.5" cy="206.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="1760" y1="635" x2="1965" y2="605" stroke="#DDE5ED" stroke-width="2"/>
+<ellipse cx="1144.5" cy="218.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="1760" y1="623" x2="1965" y2="593" stroke="#DDE5ED" stroke-width="2"/>
+<ellipse cx="1156.5" cy="230.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="1760" y1="611" x2="1965" y2="581" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="1880" y1="175" x2="1970" y2="270" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="1894" y1="175" x2="1970" y2="282" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="1908" y1="175" x2="1970" y2="294" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="1922" y1="175" x2="1970" y2="306" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="1936" y1="175" x2="1970" y2="318" stroke="#DDE5ED" stroke-width="3"/>
+<text x="1135" y="267.15999999999997" font-family="HYChengXingJ" font-size="49" font-weight="400" fill="#20364B">同心同行 · 共创成长</text>
+<text x="1080" y="348.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#20364B">第一章 起步  |  第二章 协作  |  第三章 成果</text>
+<text x="1100" y="431.0" font-family="Songti SC" font-size="25" font-weight="400" fill="#20364B">单位、班级、汇报人、时间、地点全部堆入</text>
+<text x="1100" y="496.0" font-family="Songti SC" font-size="25" font-weight="400" fill="#20364B">额外口号、解释副标题、各章内容介绍……</text>
+<text x="1100" y="575.84" font-family="Heiti SC" font-size="26" font-weight="400" fill="#A23F3C">导航与补充信息夺走标题的主体位置</text>
+<rect x="32" y="720" width="960" height="540" fill="#F4F6F9" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="49" y="737" width="926" height="506" fill="#F4F6F9" stroke="#315C7B" stroke-width="3"/>
+<ellipse cx="124.5" cy="776.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="752" y1="1205" x2="957" y2="1175" stroke="#DDE5ED" stroke-width="2"/>
+<ellipse cx="512.0" cy="977.5" rx="200.0" ry="157.5" fill="none" stroke="#DDE5ED" stroke-width="3"/>
+<text x="450" y="901.64" font-family="Arial" font-size="46" font-weight="700" fill="#526476">02</text>
+<text x="255" y="1025.44" font-family="HYChengXingJ" font-size="66" font-weight="400" fill="#315C7B">协作共进</text>
+<rect x="1040" y="720" width="960" height="540" fill="#F4F6F9" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="1042" y="722" width="956" height="536" fill="#F4F6F9" stroke="#DFE5EC" stroke-width="1"/>
+<ellipse cx="1132.5" cy="776.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="1760" y1="1205" x2="1965" y2="1175" stroke="#DDE5ED" stroke-width="2"/>
+<ellipse cx="1144.5" cy="788.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="1760" y1="1193" x2="1965" y2="1163" stroke="#DDE5ED" stroke-width="2"/>
+<ellipse cx="1156.5" cy="800.0" rx="67.5" ry="38.0" fill="none" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="1760" y1="1181" x2="1965" y2="1151" stroke="#DDE5ED" stroke-width="2"/>
+<line x1="1880" y1="745" x2="1970" y2="840" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="1894" y1="745" x2="1970" y2="852" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="1908" y1="745" x2="1970" y2="864" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="1922" y1="745" x2="1970" y2="876" stroke="#DDE5ED" stroke-width="3"/>
+<line x1="1936" y1="745" x2="1970" y2="888" stroke="#DDE5ED" stroke-width="3"/>
+<text x="1110" y="779.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#20364B">起步  |  协作  |  成果</text>
+<text x="1130" y="1011.84" font-family="HYChengXingJ" font-size="126" font-weight="400" fill="#9B5538">协作共进</text>
+<text x="1140" y="1134.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">正文介绍、重复身份、细分主题全部加入</text>
+<text x="1150" y="1191.68" font-family="Heiti SC" font-size="27" font-weight="400" fill="#A23F3C">章节标题反而大于主封面</text>
+<rect x="32" y="1290" width="960" height="540" fill="#F4F6F9" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="49" y="1307" width="926" height="506" fill="#F4F6F9" stroke="#315C7B" stroke-width="3"/>
+<text x="68" y="1338.8" font-family="Heiti SC" font-size="20" font-weight="400" fill="#526476">起步  |  协作  |  成果</text>
+<line x1="152" y1="1349" x2="196" y2="1349" stroke="#9B5538" stroke-width="3"/>
+<text x="797" y="1343.04" font-family="HYChengXingJ" font-size="31" font-weight="400" fill="#20364B">实践成果</text>
+<line x1="64" y1="1362" x2="960" y2="1362" stroke="#315C7B" stroke-width="2"/>
+<text x="71" y="1445.88" font-family="Arial" font-size="82" font-weight="700" fill="#9B5538">36</text>
+<text x="175" y="1437.68" font-family="Heiti SC" font-size="27" font-weight="400" fill="#20364B">项</text>
+<text x="234" y="1406.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">年度实践成果</text>
+<text x="234" y="1448.32" font-family="Songti SC" font-size="23" font-weight="400" fill="#20364B">协作完成调研与作品制作</text>
+<text x="634" y="1399.96" font-family="Heiti SC" font-size="19" font-weight="400" fill="#20364B">国家级</text>
+<rect x="702" y="1386" width="117" height="16" fill="#315C7B" stroke="none" stroke-width="1"/>
+<text x="911" y="1401.64" font-family="Arial" font-size="21" font-weight="700" fill="#20364B">9</text>
+<text x="634" y="1428.96" font-family="Heiti SC" font-size="19" font-weight="400" fill="#20364B">省部级</text>
+<rect x="702" y="1415" width="195" height="16" fill="#9B5538" stroke="none" stroke-width="1"/>
+<text x="911" y="1430.64" font-family="Arial" font-size="21" font-weight="700" fill="#20364B">15</text>
+<text x="634" y="1457.96" font-family="Heiti SC" font-size="19" font-weight="400" fill="#20364B">校级</text>
+<rect x="702" y="1444" width="156" height="16" fill="#315C7B" stroke="none" stroke-width="1"/>
+<text x="911" y="1459.64" font-family="Arial" font-size="21" font-weight="700" fill="#20364B">12</text>
+<line x1="64" y1="1480" x2="960" y2="1480" stroke="#A4B1BE" stroke-width="1"/>
+<rect x="68" y="1498" width="250" height="189" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="80" y1="1516" x2="306" y2="1516" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="80" y1="1534" x2="306" y2="1534" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="80" y1="1552" x2="306" y2="1552" stroke="#B6C3D0" stroke-width="2"/>
+<text x="82" y="1670.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">主证据</text>
+<rect x="330" y="1498" width="224" height="189" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="342" y1="1516" x2="542" y2="1516" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="342" y1="1534" x2="542" y2="1534" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="342" y1="1552" x2="542" y2="1552" stroke="#B6C3D0" stroke-width="2"/>
+<text x="344" y="1670.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">辅助证据</text>
+<rect x="68" y="1698" width="486" height="94" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="80" y1="1716" x2="542" y2="1716" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="80" y1="1734" x2="542" y2="1734" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="80" y1="1752" x2="542" y2="1752" stroke="#B6C3D0" stroke-width="2"/>
+<text x="82" y="1775.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">实践照片与图注</text>
+<text x="579" y="1526.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">竞赛项目 A</text>
+<text x="824" y="1527.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#9B5538">一等奖</text>
+<line x1="578" y1="1558" x2="956" y2="1558" stroke="#C6CFD9" stroke-width="1"/>
+<text x="579" y="1601.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">竞赛项目 B</text>
+<text x="824" y="1602.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#9B5538">二等奖</text>
+<line x1="578" y1="1633" x2="956" y2="1633" stroke="#C6CFD9" stroke-width="1"/>
+<text x="579" y="1676.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">协作项目 C</text>
+<text x="824" y="1677.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#9B5538">优秀成果</text>
+<line x1="578" y1="1708" x2="956" y2="1708" stroke="#C6CFD9" stroke-width="1"/>
+<text x="579" y="1751.68" font-family="Songti SC" font-size="27" font-weight="400" fill="#20364B">培养项目 D</text>
+<text x="824" y="1752.52" font-family="Heiti SC" font-size="28" font-weight="400" fill="#9B5538">结项</text>
+<line x1="578" y1="1783" x2="956" y2="1783" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="1040" y="1290" width="960" height="540" fill="#F4F6F9" stroke="#C6CFD9" stroke-width="1"/>
+<rect x="1042" y="1292" width="956" height="536" fill="#F4F6F9" stroke="#DFE5EC" stroke-width="1"/>
+<text x="1270" y="1330.88" font-family="HYChengXingJ" font-size="32" font-weight="400" fill="#20364B">起步      协作      成果</text>
+<text x="1143" y="1424.48" font-family="HYChengXingJ" font-size="72" font-weight="400" fill="#9B5538">协作 · 实践成果</text>
+<text x="1064" y="1490.2" font-family="Songti SC" font-size="30" font-weight="400" fill="#20364B">年度实践成果：36 项</text>
+<text x="1064" y="1526.6" font-family="Songti SC" font-size="15" font-weight="400" fill="#20364B">根据资料统计显示，本页将年度成果和历史证据分别展示。</text>
+<rect x="1065" y="1548" width="320" height="205" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="1077" y1="1566" x2="1373" y2="1566" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="1077" y1="1584" x2="1373" y2="1584" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="1077" y1="1602" x2="1373" y2="1602" stroke="#B6C3D0" stroke-width="2"/>
+<text x="1079" y="1736.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">缩小的证据区域</text>
+<rect x="1395" y="1548" width="205" height="205" fill="#DDE5ED" stroke="#8296A8" stroke-width="1"/>
+<line x1="1407" y1="1566" x2="1588" y2="1566" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="1407" y1="1584" x2="1588" y2="1584" stroke="#B6C3D0" stroke-width="2"/>
+<line x1="1407" y1="1602" x2="1588" y2="1602" stroke="#B6C3D0" stroke-width="2"/>
+<text x="1409" y="1736.32" font-family="Heiti SC" font-size="23" font-weight="400" fill="#315C7B">辅助证据</text>
+<text x="1622" y="1570.96" font-family="Songti SC" font-size="19" font-weight="400" fill="#20364B">竞赛项目 A：一等奖</text>
+<text x="1622" y="1613.96" font-family="Songti SC" font-size="19" font-weight="400" fill="#20364B">竞赛项目 B：二等奖</text>
+<text x="1622" y="1656.96" font-family="Songti SC" font-size="19" font-weight="400" fill="#20364B">协作项目 C：优秀成果</text>
+<text x="1622" y="1699.96" font-family="Songti SC" font-size="19" font-weight="400" fill="#20364B">培养项目 D：结项</text>
+<text x="1068" y="1793.92" font-family="Songti SC" font-size="13" font-weight="400" fill="#20364B">本页用于解释统计口径，历史成果不作为年度统计的逐项证据，资料仍需进一步核验。</text>
+<text x="32" y="1890.16" font-family="Heiti SC" font-size="24" font-weight="400" fill="#526476">顺序：主封面信息最少、装饰可最丰富 → 章节减饰并变背景细节 → 正文减饰、增有效证据。</text>
+</svg>

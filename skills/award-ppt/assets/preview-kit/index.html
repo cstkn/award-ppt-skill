@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分层预览起步页</title>
+<link rel="stylesheet" href="preview.css">
+<body>
+<!-- 每页用一个 template。可以放入自己的 HTML、SVG 和图片，样式只作用于本页。 -->
+<template id="example">
+  <style>
+    .pk-sheet{display:grid;place-content:center;gap:50px;background:#f6f6f6}
+    .row{display:flex;gap:30px}
+    .row div{display:grid;place-content:center;width:530px;height:400px;font-size:52px;background:#31363d;color:white}
+    .row div+div{background:#626a74}
+    h1{font:600 76px/1.2 system-ui;margin:0}
+  </style>
+  <h1 data-layer="heading">替换为你的标题</h1>
+  <div class="row"><div data-layer="a">图层 A</div><div data-layer="b">图层 B</div></div>
+</template>
+<template id="original">
+  <div style="display:grid;place-items:center;height:100%;font-size:72px">此处放对照原稿</div>
+</template>
+<template id="static">
+  <style>.pk-sheet{background:#25282d;color:white;display:grid;place-items:center;font-size:72px}</style>
+  <div data-layer="text">这里可以放任意静态页面</div>
+</template>
+<script src="preview.js"></script>
+<script>
+// 替换页面与配置即可。删除 before 可关闭该页对比，静态页省略 steps。
+Preview.mount({
+  width:1600, height:900,
+  pages:[
+    {id:'example', title:'分层示例', before:'original', thumbnail:0, steps:[
+      {label:'并列'},
+      {label:'聚焦 A',layers:{a:Preview.focus(true),b:Preview.focus(false)}},
+      {label:'聚焦 B',layers:{a:Preview.focus(false),b:Preview.focus(true)}}
+    ]},
+    {id:'static',title:'静态示例',transition:400}
+  ]
+});
+</script>
+</body>
+</html>

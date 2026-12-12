@@ -1,114 +1,108 @@
-# 评奖评优答辩 PPT Skill
+# AwardSlide · 评奖评优答辩 PPT Skill
 
-面向个人、团队、组织及其他集体的**非学术评奖评优答辩**，将素材组织成内容饱满、图文丰富、层次清楚的演示文稿。
+**让评委看见你的成绩，记住你的故事。**
 
-支持从零制作、模板填充和已有 PPT 修改。输入可以是一份素材文档、零散文字与照片、一套参考模板，或需要继续完善的半成品。论文、项目与专利可以作为评优成果；当前技能不用于学术、技术或毕业答辩。
+把评分表、讲稿、照片和获奖记录整理成一场讲得清、看得懂的答辩。你可以从一堆材料开始，也可以交给 Codex 一份改过很多次的 PPT，只精修其中两页。
 
-本 Skill 负责内容取舍、设计决策与协作流程，具体可编辑 PPTX 的绘制、转换和检查由 PPT Master 等制作技能或合适脚本完成。
+*An agent skill for award presentations, from evidence and storytelling to editable PowerPoint slides.*
 
-## 能做什么
+[快速开始](#快速开始) · [使用示例](#使用示例) · [更多案例](#更多案例) · [搭配工具](#搭配工具) · [更新日志](CHANGELOG.md)
 
-- 根据本次评价标准梳理优势、行动、贡献、成果与证据，确定主线及每页要说明的问题。
-- 按内容关系设计整张正文页：层级、金字塔、时间线、流程、循环、中心辐射、支撑结构、对照、矩阵及复合布局。
-- 安排文字、照片、证书、报道、数字与图表，兼顾信息密度、视觉层级和证据可读性。
-- 建立统一的边框层次、章节导航、字体角色与图注语言，同时让不同页面采用不同构图。
-- 在方向不明确时，用相同主要内容提供实质不同的视觉方案；颜色、字体、页数和页序不固定。
-- 规划共享对象、焦点放大、照片带滑动与导航高亮等连续展示，并在正式制作阶段核看实际效果。
-- 在用户修改文件后，以最新人工版继续，保留已确认内容与未涉及页面。
+| 《在彼此的故事里》 · 章名初稿 | 同一章节 · 润色后 |
+| :---: | :---: |
+| [![左下角花枝和中央章名，章序置于标题上方](examples/chapter-before.jpg)](examples/chapter-before.jpg) | [![章序移入书签，题签承托章名，副标题下方展开书页](examples/chapter-after.jpg)](examples/chapter-after.jpg) |
 
-## 效果例图
+这场班级答辩把三章串成了一个故事，**彼此看见 → 相携成章 → 留有回响**。初稿里的“彼此看见”有意境，评委还得等讲者解释这一章讲什么。第二版补上“以真诚凝聚你我，以同心涵养班风”，把章序放进书签，让翻开的书页接住整套稿的主题。
 
-以下为独立试用时生成的**风格与排版讨论预览**。名称、经历、数字、照片与证书均为虚构或示意，不是用户真实成果。它们不是固定模板，也不自动成为以后任务的审美标准。
+这两张图来自同一份答辩的不同制作阶段。换一个项目，可以沿用“章名点题、副标题交代内容”的做法，另选适合自己的画面。
 
-### 同一份集体实践素材，两种方向
+## 快速开始
 
-**方向 A：纪实画册与时间主轴。** 按阶段分配正文空间，将拍摄、采访、回访和作品证据对应。
+适合奖学金、个人荣誉、优秀班集体、社团和团队评优。论文、专利或竞赛可以用来说明贡献。毕业答辩、论文答辩和技术评审另有侧重。
 
-![集体实践：纪实画册与时间主轴](examples/01-team-direction-a.png)
+### 安装到 Codex
 
-**方向 B：公共影像展陈与反馈循环。** 主要事实不变，改变字体气质、整页框架和图形语言。
+安装了 Node.js 后，在终端执行以下命令。
 
-![集体实践：反馈循环与作品展示](examples/02-team-direction-b.png)
-
-### 个人奖项：分级成果与本人贡献
-
-用跨页分层带组织不同等级的奖项，分别说明团队归属、本人职责与证据位置。
-
-![个人奖项：分层与贡献](examples/03-personal-awards.png)
-
-### 集体机制：多阶段、多职责与共同支撑
-
-用阶段与职责通道统领正文，加入检查点、共同工具、反馈和关键数据，展示更高的信息密度。
-
-![集体组织机制：多层关系](examples/04-collective-mechanism.png)
-
-预览用于确认风格、构图、图文比例、信息密度与层级。局部文字、连线贴合等细节由正式绘制落实；成品依据真实材料与确认方案核对，并检查可编辑性、素材替换和实际放映。
-
-## 安装
-
-将仓库直接克隆到 Codex 的个人技能目录：
-
-```bash
-git clone https://github.com/cstkn/awards-defense-ppt.git ~/.codex/skills/awards-defense-ppt
+```sh
+npx skills add cstkn/award-ppt-skill --skill award-ppt -a codex -g
 ```
 
-若已配置 `CODEX_HOME`，将目标目录替换为其下的 `skills/awards-defense-ppt`。目录已存在时先保留本地修改，避免覆盖。
+也可以[下载仓库 ZIP](https://github.com/cstkn/award-ppt-skill/archive/refs/heads/master.zip)，解压后在包含本 README 的目录打开 Codex，直接发给它这句话。
 
-更新仓库安装的版本：
+> 请将当前仓库的 `skills/award-ppt` 完整安装到我的 Codex 用户技能目录 `~/.agents/skills/award-ppt`。如果已有同名目录，先告诉我差异。安装后检查 SKILL.md、参考资料和脚本是否齐全。
 
-```bash
-git -C ~/.codex/skills/awards-defense-ppt pull --ff-only
-```
+在 Codex 输入 `$`，选择 `award-ppt`。未显示时可重启 Codex，详见 [Codex Skills](https://developers.openai.com/codex/skills/)。从 `awards-defense-ppt` 升级请看[迁移说明](CHANGELOG.md#旧用户迁移)。
 
-在支持 Codex Skill 的环境中使用。正式 PPTX 制作优先协调可用的 `ppt-master`；该技能未捆绑在本仓库中。生图预览使用当前环境可用的图像生成能力，实际显示和导出可使用 WPS 等支持 PPTX 的软件。
+### 第一次使用
 
-## 如何使用
-
-可以通过 `$awards-defense-ppt` 明确调用，并提供素材文件与当前目标。例如：
+把评选通知和现有材料放进项目目录，试试这段话。
 
 ```text
-使用 $awards-defense-ppt，帮我制作优秀实践团队答辩 PPT。
-
-评选要求、经历和统计在附带文档中，照片在素材文件夹中。
-限时 5 分钟，目前没有 PPT，也没有明确风格。
-请先梳理主线并给出视觉方向，再展示整稿缩略图与关键页预览。
+$award-ppt 我要参加校级奖学金答辩，限时 4 分钟。评分表、简历和证书都在当前目录。
+先告诉我，哪两件事最值得讲，分别有什么证据，哪项个人贡献还需要我补充。
+给两条主线并推荐一条。先停在这里，等我选好再做样页。
 ```
 
-已有模板或半成品时：
+这一轮只需要 AwardSlide。你可以先看它选了什么、舍弃了什么、理由是否成立，再决定是否进入制作。
 
-```text
-使用 $awards-defense-ppt 修改这份评优答辩 PPT。
+## 使用示例
 
-以我上传的最新版本为准。模板的配色、边框和导航必须保留，
-正文构图可以调整；新增的成果材料见附带文档。
-请先提出章节或文案调整方案，并给出待改页面预览。
+| 你手上有什么 | 可以直接这样说 |
+| --- | --- |
+| 学校指定模板 | `$award-ppt 保留母版、校徽和栏目顺序。把材料填进模板，装不下的地方先给我两种取舍。` |
+| 已定讲稿 | `$award-ppt 沿用我的讲稿和章节标题。逐段标出屏幕上该出现的证据、翻页位置和需要停留的画面。` |
+| 两版手改稿 | `$award-ppt 我在旧版换了照片，新版改了数据。先列差异，再把换过的照片合进新版，另存一份。` |
+| 几页看着太素 | `$award-ppt 只润色第 6、9 页。保留图文位置和动画，调整边框、标题层级、图注与衬底，先给前后对照。` |
+| 明天就要上台 | `$award-ppt 按口播顺序检查数字、照片、字体和点击节奏。标出现场还要试播的地方，先别改文件。` |
+
+### 做一套新稿时
+
+1. **选主线。** 对照评分表，分清团队成果和个人贡献。把关键数字的时间、单位和来源核清楚，再拟主标题、章节名和每页小标题。
+2. **先看最难的一页。** 没有固定模板时，先用 ImageGen 试封面和信息最密的正文页。选定方向后看整稿缩略图，再用 HTML 预览图层、平滑切换和点击顺序。
+3. **备齐素材，试做实页。** 拆出艺术字、曲线裁图、图标、纹样和透明衬底。先在目标放映软件中验证复杂页的文字能改、照片能换、动作能接上，再批量制作。
+4. **对照交付。** 同尺寸比较预览和成稿，检查跨页字体比例、导航、细线和裁切。完整制作默认交付可编辑 PPTX 和静态预览，说明哪些效果已实播、哪些还需要现场确认。
+
+已有模板、初稿或明确的修改范围时，从相关步骤接着做。只要讲稿、样页或审阅意见，也可以到那里为止。
+
+## 更多案例
+
+**同一组实践材料，讲过程还是讲反馈？** 如果评委关心“怎么做”，时间线更方便追踪各阶段的工作。如果要解释“反馈如何改变了下一次行动”，可以把画面重心放在反馈和改进之间。
+
+| 按时间展开 · 纪实画册 | 按反馈组织 · 作品展陈 |
+| :---: | :---: |
+| [![拍摄、采访与回访沿时间主轴排列](examples/01-team-direction-a.png)](examples/01-team-direction-a.png) | [![作品、反馈和后续行动构成循环](examples/02-team-direction-b.png)](examples/02-team-direction-b.png) |
+
+另看 [个人奖项与本人贡献](examples/03-personal-awards.png) · [多项职责如何支撑同一目标](examples/04-collective-mechanism.png)。这四张是 AI 生成的构图预览，人物、数字和证书均为示意。
+
+**想看动效？** 下载 [《海岸手记》离线演示](examples/preview.html)，用浏览器打开，按 ← / → 逐步播放。它展示了同一个预览组件怎样承载不同画面。制作自己的预览时，复制 [preview-kit](skills/award-ppt/assets/preview-kit/) 并替换图层即可。PowerPoint 的平滑切换和实际点击仍需在放映软件里核对。
+
+## 搭配工具
+
+以下工具按需安装。命令使用 [skills CLI](https://github.com/vercel-labs/skills)，需要 Node.js 和 npx。
+
+### 要制作可编辑 PPTX，推荐 PPT Master
+
+AwardSlide 负责选材、叙事、页面设计和验收。需要从头绘制时，可把确认过的页面方案和独立素材交给 [PPT Master](https://github.com/hugohe3/ppt-master)。已有 PPTX 的局部修改优先保留原生对象和动画。
+
+```sh
+npx skills add hugohe3/ppt-master --skill ppt-master -a codex -g
 ```
 
-建议一并说明参评对象、评价标准、时限、必须保留的信息，以及模板是固定要求还是借鉴方向。素材已经回答的内容不必重复填写；关键缺口会集中询问。
+安装完 Skill 文件，还要按 [PPT Master 安装说明](https://github.com/hugohe3/ppt-master/blob/main/docs/faq.md) 在它的技能目录安装 `requirements.txt` 中的 Python 依赖。
 
-## 制作流程
+> $award-ppt 按确认好的 HTML 预览和素材清单，用 $ppt-master 先试制最复杂的一页。给我看渲染对照，说明哪些文字能改、哪些图片能换。
 
-1. 阅读材料与现稿，识别评价目标、证据及模板约束。
-2. 提炼主线，安排每页结论、信息关系、整页框架与证据位置。
-3. 选择视觉方向与布局；必要时提供多个方案。
-4. 展示内容方案、整稿或全部待改页面的缩略图总览与关键大图，确认后继续。
-5. 向制作技能交接已确认内容、视觉固定项、真实素材与动效要求，绘制可编辑成品。
-6. 对照确认方案检查实际渲染、编辑能力、证据可读性及需要的放映状态。
-7. 交付可编辑 PPTX 与静态预览，讲稿按需提供；后续沿最新人工修改版继续。
+### 要一起想清楚主线，搭配 grill-me
 
-重大文案、章节或页面拆并先给具体方案。已有确认在其范围内继续有效，不重复询问。真实素材、个人/团队贡献与数据口径始终优先。
+[grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) 是提问入口，由 [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) 负责追问。建议一起安装。
 
-## 文件入口
+```sh
+npx skills add mattpocock/skills --skill grill-me --skill grilling -a codex -g
+```
 
-| 文件 | 用途 |
-|---|---|
-| [SKILL.md](SKILL.md) | 适用范围、主要设计约束、协作与交付规则 |
-| [制作流程](references/production-workflow.md) | 从读取材料到预览、制作、检查与交付 |
-| [图解方法库](references/pattern-library.md) | 将示例、适用内容、提炼方法与调整边界放在一起 |
-| [整页布局与可编辑构建](references/page-layouts.md) | 根据真实关系搭建正文框架，附结构 SVG/PNG 与正文区范例 |
-| `assets/` | 与方法对应的参考节选、裁剪图和 17 类结构 SVG/PNG |
-| `examples/` | 本 README 展示的虚构测试预览，不作为正式事实或默认模板 |
+> $grill-me 先读评分表和材料，再问我最影响主线选择的问题。每次给出你的建议。方向定下来后，用 $award-ppt 整理成逐页提纲。
 
-参考材料用于理解设计方法。新稿按当前内容重新决定布局与外观，不复制示例中的身份、数据或成果，也不沿用来源稿的固定页序。
+## 深入使用
 
-`sanhao-selected.pdf`、`tuan-selected.pdf` 及对应页面图提供脱敏版本，保留版式与信息关系。证书、署名和人物区域中的遮盖或像素化用于保护身份信息，不属于应当模仿的设计样式；新稿应使用本次任务的真实素材。
+[Skill 入口](skills/award-ppt/SKILL.md) · [制作流程](skills/award-ppt/references/production-workflow.md) · [17 类结构图](skills/award-ppt/references/page-layouts.md) · [动效设计](skills/award-ppt/references/motion-design.md) · [PPTX 只读检查](skills/award-ppt/references/review-and-delivery.md) · [更新日志](CHANGELOG.md)

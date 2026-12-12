@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海岸手记 · 分层预览演示</title>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#f1f3f5;color:#20252c;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;display:inline-flex;gap:7px;align-items:center;justify-content:center;padding:8px 11px;border-radius:8px}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#e8eef1;color:#0a645f}
+button:focus-visible{outline:3px solid #388e89;outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+button svg,.pk-logo svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#pk{height:100vh;height:100dvh;display:grid;grid-template-columns:clamp(185px,17vw,245px) minmax(0,1fr);grid-template-rows:62px minmax(0,1fr) 78px;--line:1px solid #dde1e6;--accent:#09645f}
+#pk header,#pk footer,#pk aside{background:white}
+#pk header,#pk footer,.pk-tools,.pk-brand,.pk-actions{display:flex;align-items:center;gap:6px}
+#pk header{grid-column:1/-1;border-bottom:var(--line);padding:0 22px;justify-content:space-between}
+.pk-logo{display:grid;place-items:center;border-radius:9px;width:33px;height:33px;background:var(--accent);color:white;flex:none}
+.pk-logo svg{width:21px;height:21px}
+.pk-brand{min-width:0;gap:11px}
+#pk h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px}
+.pk-tools{position:relative}
+#pk-menu{position:absolute;right:0;top:45px;width:212px;z-index:5;background:white;padding:6px;border:var(--line);box-shadow:0 9px 32px #10223322;border-radius:12px}
+#pk-menu button{width:100%;justify-content:flex-start}
+#pk aside{grid-row:2/4;border-right:var(--line);overflow:auto;padding:19px 14px}
+.pk-list-title{color:#717a87;font-size:12px;letter-spacing:.6px;display:flex;justify-content:space-between;padding:0 5px 12px}
+#pk .pk-thumb{display:block;text-align:left;width:100%;padding:6px;background:none;white-space:normal;margin-bottom:10px}
+.pk-thumb .pk-slot{border-radius:4px;box-shadow:0 0 0 1px #0001}
+.pk-thumb:hover .pk-slot{outline:2px solid #aab7c0;outline-offset:2px}
+.pk-thumb[aria-current=true] .pk-slot{outline:2px solid var(--accent);outline-offset:2px}
+.pk-thumb[aria-current=true]{color:var(--accent);font-weight:600}
+.pk-thumb label{display:block;margin-top:10px;cursor:pointer;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-thumb span{color:#7f8894;margin-right:9px;font-size:12px;font-variant-numeric:tabular-nums}
+#pk main{display:flex;align-items:center;justify-content:center;gap:18px;min-height:0;overflow:hidden;padding:24px 30px}
+.pk-panel{flex:1;min-height:0;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;min-width:0}
+.pk-panel>strong{justify-self:center;font-size:13px;color:#53606c}
+.pk-panel:has(strong[hidden]),#pk.zoom .pk-panel{gap:0}
+.pk-frame{grid-row:2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;min-height:0;min-width:0}
+.pk-slot{overflow:hidden;position:relative;width:100%;background:white;pointer-events:none;color:#111}
+.pk-frame .pk-slot{box-shadow:0 8px 26px #182c4120,0 0 0 1px #0001}
+#pk-live .pk-slot{cursor:pointer;pointer-events:auto}
+.pk-art{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:white}
+#pk footer{border-top:var(--line);justify-content:space-between;padding:0 22px;gap:14px}
+.pk-primary,#pk button.pk-primary:hover:not(:disabled){background:var(--accent);color:white;padding:9px 15px}
+.pk-primary[aria-pressed=true]{background:#154442;color:white}
+#pk-status{font-size:12px;color:#596675;letter-spacing:.2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pk-steps{display:flex;min-width:0;overflow:auto;gap:5px;padding:5px;scrollbar-width:thin}
+#pk-steps button{font-size:13px;color:#6a7380;gap:7px}
+#pk-steps button:before{content:"";width:6px;height:6px;border-radius:50%;background:#bcc5cc}
+#pk-steps button[aria-current=true]{background:#e4f2ef;color:var(--accent);font-weight:600}
+#pk-steps button[aria-current=true]:before{background:var(--accent)}
+#pk-toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#182c35;color:white;padding:12px 18px;border-radius:9px;max-width:92vw;z-index:8}
+#pk.gallery aside{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:10px 18px;background:#f2f4f6;align-content:start;padding:24px}
+#pk.gallery .pk-list-title{grid-column:1/-1}
+#pk.gallery main,#pk.gallery footer,#pk.zoom header,#pk.zoom aside,#pk.zoom footer{display:none}
+#pk.zoom{display:block;background:#11161c}
+#pk.zoom main{height:100%;padding:0}
+#pk.zoom .pk-panel>strong{display:none}
+#pk.zoom #pk-exit{display:flex}
+#pk-exit{display:none;position:fixed;right:12px;top:12px;background:#15233199;color:white;opacity:.28}
+#pk #pk-exit:hover{opacity:1;background:#152331;color:white}
+@media(max-width:960px){
+ #pk{grid-template-columns:minmax(0,1fr);grid-template-rows:55px minmax(0,1fr) auto}
+ #pk:not(.gallery) aside{display:none}
+ #pk main{padding:12px}
+ #pk footer{flex-wrap:wrap;gap:2px;padding:7px 12px}
+ #pk-steps{order:3;flex-basis:100%}
+ #pk header{padding:0 12px}
+ .pk-tools{gap:1px}
+ .pk-tools>button{padding:9px}
+ .pk-tools>button span{display:none}
+}
+@media(max-aspect-ratio:5/4){#pk main{flex-direction:column}.pk-panel{width:100%}}
+@media(max-height:490px){#pk:not(.zoom){grid-template-rows:44px minmax(0,1fr) auto}#pk footer{flex-wrap:nowrap;padding:3px 10px}#pk-status{display:none}#pk main{padding:6px}}
+</style>
+<body>
+<script>/* Plain HTML slides in isolated roots. No network, build step or external libraries. */
+window.Preview = (() => {
+  const move = (x=0,y=0,scale=1,angle=0) => ({
+    transform:'translate('+x+'px,'+y+'px) scale('+scale+') rotate('+angle+'deg)'
+  });
+  const fade = (opacity=1) => ({opacity});
+  const wipe = (percent,side='left') => {
+    const edge={top:2,left:1,bottom:0,right:3}[side], inset=[0,0,0,0];
+    inset[edge]=(100-percent)+'%';
+    return {clipPath:'inset('+inset.join(' ')+')'};
+  };
+  const focus = (active, offset=0) => ({
+    ...move(0,offset,active?1.06:.94),...fade(active?1:.46)
+  });
+  const paths={
+    stack:'M3 6l9-4 9 4-9 4z M3 11l9 4 9-4 M3 16l9 4 9-4',
+    grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+    swap:'M3 5h7v14H3z M14 5h7v14h-7z',full:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',
+    save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',close:'M6 6l12 12M6 18 18 6',
+    play:'M7 4v16l13-8z',pause:'M8 5v14M16 5v14',again:'M4 10a8 8 0 1 1 1.6 7M4 4v6h6',
+    prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7'
+  };
+  const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+  const button=(id,k,label,show=true)=>'<button id="pk-'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(k)+(show?'<span>'+label+'</span>':'')+'</button>';
+  const elem=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls||''});
+  const pad=n=>String(n).padStart(2,'0');
+  const artStyle='*{box-sizing:border-box}.pk-sheet{position:relative;overflow:hidden;width:100%;height:100%;background:white;color:#111;font:16px/1.25 system-ui,sans-serif}.pk-sheet img,.pk-sheet svg{display:block}';
+  function mount({title=document.title,width=1600,height=900,pages,duration=650,hold=2000}){
+    const root=elem('div'); root.id='pk';
+    root.innerHTML='<header><div class="pk-brand"><div class="pk-logo">'+icon('stack')+'</div><h1></h1></div>'+
+      '<div class="pk-tools">'+button('grid','grid','总览')+button('compare','swap','对比')+
+      button('full','full','放大')+button('save','save','导出')+
+      '<div id="pk-menu" hidden><button id="pk-png">当前关键帧 · PNG</button><button id="pk-json">全稿图层参数 · JSON</button></div></div></header>'+
+      '<aside><div class="pk-list-title">全部页面<span>'+pages.length+' 页</span></div></aside>'+
+      '<main><div class="pk-panel" id="pk-old" hidden><strong>修改前</strong><div class="pk-frame"></div></div>'+
+      '<div class="pk-panel" id="pk-live"><strong hidden>修改后</strong><div class="pk-frame"></div></div></main>'+
+      '<footer><div class="pk-actions">'+button('prev','prev','上一步',false)+button('play','play','连续播放')+
+      button('next','next','下一步',false)+button('replay','again','重播本页',false)+'</div><div id="pk-steps"></div>'+
+      '<div id="pk-status" aria-live="polite"></div></footer>'+button('exit','close','退出放大',false)+'<div id="pk-toast" hidden role="status"></div>';
+    document.body.append(root);
+    root.querySelector('h1').textContent=title;
+    const ui=id=>root.querySelector('#pk-'+id);
+    ui('play').className='pk-primary';
+    let p=0,s=0,live,old,active=[],paused=false,auto=false,serial=0,toastId;
+    const tips=msg=>{ui('toast').hidden=false;ui('toast').textContent=msg;clearTimeout(toastId);toastId=setTimeout(()=>ui('toast').hidden=true,4100)};
+    pages.forEach(page=>{
+      if(!page.steps?.length)page.steps=[{label:'全页'}];
+      if(!document.getElementById(page.id)?.content)throw Error('缺少页面模板 '+page.id);
+    });
+    function scene(id,step={}){
+      const host=elem('div','pk-art');
+      host.style.width=width+'px'; host.style.height=height+'px';
+      const shadow=host.attachShadow({mode:'open'});
+      const sheet=elem('div','pk-sheet');
+      shadow.append(Object.assign(elem('style'),{textContent:artStyle}),sheet);
+      sheet.append(document.getElementById(id).content.cloneNode(true));
+      const layers=new Map();
+      for(const node of sheet.querySelectorAll('[data-layer]')){
+        const key=node.dataset.layer;
+        if(layers.has(key))throw Error('图层名重复 '+id+'/'+key);
+        layers.set(key,node);
+      }
+      for(const [key,css] of Object.entries(step.layers||{})){
+        if(!layers.has(key))throw Error('未找到图层 '+id+'/'+key);
+        Object.assign(layers.get(key).style,css);
+      }
+      return {host,sheet,layers};
+    }
+    function fit(slot){
+      const parent=slot.parentElement, framed=parent.classList.contains('pk-frame');
+      const w=framed?Math.min(parent.clientWidth,parent.clientHeight*width/height):parent.clientWidth;
+      slot.style.width=w+'px';slot.style.height=w*height/width+'px';
+      slot.firstElementChild.style.transform='scale('+w/width+')';
+    }
+    const sizeAll=()=>root.querySelectorAll('.pk-slot').forEach(fit);
+    const resize=new ResizeObserver(sizeAll);
+    function attach(parent,art){
+      const slot=elem('div','pk-slot');slot.append(art.host);parent.replaceChildren(slot);fit(slot);resize.observe(parent);
+    }
+    const frame=id=>ui(id).querySelector('.pk-frame');
+    const thumbs=pages.map((page,i)=>{
+      const b=elem('button','pk-thumb'), wrap=elem('div'), label=elem('label');
+      b.append(wrap,label);label.innerHTML='<span>'+pad(i+1)+'</span>';label.append(page.title);
+      root.querySelector('aside').append(b);
+      attach(wrap,scene(page.id,page.steps[page.thumbnail??page.steps.length-1]));
+      b.onclick=()=>{gallery(false);go(i,0,false)};
+      return b;
+    });
+    const reference=()=>pages[p].steps[s].before??pages[p].before;
+    function sync(){
+      const page=pages[p], first=p===0&&s===0, last=p===pages.length-1&&s===page.steps.length-1;
+      ui('prev').disabled=first;ui('next').disabled=last;
+      const running=active.length&&!paused;
+      const label=running?'暂停':paused?'继续':'连续播放';
+      ui('play').innerHTML=icon(running?'pause':'play')+'<span>'+label+'</span>';
+      ui('play').setAttribute('aria-label',label);ui('play').title=label+' · P';
+      ui('play').disabled=first&&last;
+      ui('compare').disabled=!reference()||root.classList.contains('gallery');
+      ui('compare').setAttribute('aria-pressed',!ui('old').hidden);
+      ui('status').textContent='第 '+(p+1)+' / '+pages.length+' 页　·　'+(s+1)+' / '+page.steps.length+' 步';
+      thumbs.forEach((b,i)=>b.setAttribute('aria-current',i===p));
+      [...ui('steps').children].forEach((b,i)=>b.setAttribute('aria-current',i===s));
+    }
+    function compare(on){
+      const ref=reference();
+      ui('old').hidden=ui('live').querySelector('strong').hidden=!(on&&ref);
+      if(on&&ref){
+        old=scene(ref);attach(frame('old'),old);
+      }else{frame('old').replaceChildren();old=null}
+      sizeAll();sync();
+    }
+    function cancel(){
+      ++serial;active.forEach(a=>a.cancel());active=[];paused=auto=false;
+    }
+    function afterAnimations(animations,done){
+      const generation=serial;
+      active=animations;sync();
+      Promise.all(active.map(a=>a.finished)).then(()=>{
+        if(generation!==serial)return;
+        active.forEach(a=>a.cancel());active=[];paused=false;sync();done();
+      },()=>{});
+    }
+    function schedule(){
+      const step=pages[p].steps[s];
+      const endOfReplay=auto==='page'&&s===pages[p].steps.length-1;
+      // Page replay respects manual stops. Only continuous playback supplies holds.
+      if(ui('next').disabled||endOfReplay||(auto!==true&&step.after==null)){
+        auto=false;sync();return;
+      }
+      const wait=live.host.animate([{},{}],{duration:step.after??step.hold??hold});
+      afterAnimations([wait],()=>advance(1,auto));
+    }
+    function go(i,j=0,animate=false,playAll=false,runAfter=false){
+      const page=pages[i], step=page?.steps[j];
+      if(!step)throw RangeError('页或状态越界');
+      const same=live&&i===p, prev=pages[p].steps[s],previousRef=reference();
+      cancel();auto=playAll;p=i;s=j;
+      const animations=[];
+      if(!same){
+        live=scene(page.id,step);attach(frame('live'),live);
+        ui('steps').replaceChildren(...page.steps.map((st,k)=>{
+          const b=elem('button');b.textContent=st.label||String(k+1);b.onclick=()=>go(i,k,true);return b;
+        }));
+        compare(!ui('old').hidden);
+        thumbs[p].scrollIntoView({block:'nearest'});
+        if(animate&&page.transition)animations.push(live.host.animate([{opacity:0},{opacity:1}],page.transition));
+      }else{
+        if(!ui('old').hidden&&previousRef!==reference())compare(true);
+        const base=scene(page.id,step);
+        for(const [key,node] of live.layers){
+          const props=new Set([...Object.keys(prev.layers?.[key]||{}),...Object.keys(step.layers?.[key]||{})]);
+          if(!props.size)continue;
+          const target=base.layers.get(key), from={},to={};
+          const style=getComputedStyle(node);
+          for(const prop of props)from[prop]=style[prop];
+          for(const prop of props)node.style[prop]=target.style[prop];
+          for(const prop of props)to[prop]=style[prop];
+          if(animate&&[...props].some(k=>from[k]!==to[k])){
+            animations.push(node.animate([from,to],{duration:step.duration??duration,
+              delay:step.delays?.[key]??0,easing:step.easing||'cubic-bezier(.22,.68,.18,1)',fill:'backwards'}));
+          }
+        }
+      }
+      location.hash!==('#'+(p+1)+'-'+(s+1))&&history.replaceState(null,'','#'+(p+1)+'-'+(s+1));
+      sync();ui('steps').children[s].scrollIntoView({inline:'nearest',block:'nearest'});
+      if(animations.length)afterAnimations(animations,()=>{if(playAll||runAfter)schedule()});
+      else if(playAll||runAfter)schedule();
+    }
+    function advance(dir,playAll=false){
+      const step=s+dir;
+      if(pages[p].steps[step])go(p,step,true,playAll,dir>0);
+      else if(pages[p+dir])go(p+dir,dir>0?0:pages[p+dir].steps.length-1,true,playAll,dir>0);
+    }
+    function play(){
+      if(active.length){
+        paused=!paused;active.forEach(a=>paused?a.pause():a.play());sync();
+      }else if(ui('next').disabled)go(0,0,false,true);
+      else {auto=true;advance(1,true)}
+    }
+    function gallery(on){
+      cancel();root.classList.toggle('gallery',on);ui('grid').setAttribute('aria-pressed',on);
+      ui('full').disabled=on;sizeAll();sync();
+    }
+    function zoom(on){
+      root.classList.toggle('zoom',on);sizeAll();
+      if(on)root.requestFullscreen?.().catch(()=>{});
+      else if(document.fullscreenElement===root)document.exitFullscreen();
+    }
+    document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)zoom(false)});
+    ui('exit').onclick=()=>zoom(false);ui('full').onclick=()=>zoom(true);
+    ui('grid').onclick=()=>gallery(!root.classList.contains('gallery'));
+    ui('compare').onclick=()=>compare(ui('old').hidden);
+    ui('prev').onclick=()=>advance(-1);ui('next').onclick=()=>advance(1);
+    ui('play').onclick=play;ui('replay').onclick=()=>go(p,0,false,'page');
+    frame('live').onclick=()=>advance(1);
+    ui('save').onclick=()=>ui('menu').hidden=!ui('menu').hidden;
+    document.addEventListener('click',e=>{if(!ui('save').contains(e.target))ui('menu').hidden=true});
+    document.addEventListener('keydown',e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey)return;
+      if(e.key==='Escape'){ui('menu').hidden=true;if(root.classList.contains('gallery'))gallery(false);zoom(false);return}
+      if(root.classList.contains('gallery'))return;
+      const actions={ArrowLeft:()=>advance(-1),PageUp:()=>advance(-1),ArrowRight:()=>advance(1),
+        PageDown:()=>advance(1),' ':()=>advance(1),p:play,r:ui('replay').onclick,
+        f:()=>zoom(!root.classList.contains('zoom')),Home:()=>go(0),End:()=>go(pages.length-1,pages.at(-1).steps.length-1)};
+      if(actions[e.key]){e.preventDefault();actions[e.key]()}
+    });
+    const ready=async art=>{
+      const tasks=[...art.sheet.querySelectorAll('img')].map(img=>img.decode());
+      const urls=new Set();
+      for(const node of [art.sheet,...art.sheet.querySelectorAll('*')]){
+        for(const m of getComputedStyle(node).backgroundImage.matchAll(/url\("([^"]+)"\)/g))urls.add(m[1]);
+        if(node.localName==='image'&&node.href?.baseVal)urls.add(node.href.baseVal);
+      }
+      for(const url of urls){
+        if(url.startsWith('#'))continue;
+        const image=new Image();image.src=url;tasks.push(image.decode());
+      }
+      art.sheet.getBoundingClientRect(); // Trigger layout before waiting for fonts.
+      await Promise.all([...tasks,document.fonts.ready]);
+      await new Promise(requestAnimationFrame);
+    };
+    // Only the closest named layer owns a text run. Preserve rendered line breaks
+    // on simple text layers, and keep mixed typography in source order.
+    function layerText(node){
+      const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),runs=[];
+      for(let t=walker.nextNode();t;t=walker.nextNode()){
+        const el=t.parentElement;
+        if(el.closest('[data-layer]')!==node||el.closest('style,script,title,desc'))continue;
+        const range=document.createRange();range.selectNodeContents(t);
+        if(!range.getClientRects().length)continue;
+        const {fontFamily,fontSize,fontWeight,fontStyle,color,lineHeight,letterSpacing}=getComputedStyle(el);
+        runs.push({text:t.data,fontFamily,fontSize,fontWeight,fontStyle,color,lineHeight,letterSpacing});
+      }
+      if(!runs.length)return {};
+      const raw=runs.map(r=>r.text).join('');
+      const text=(node.querySelector('[data-layer]')?raw:node.innerText??raw).trim();
+      return text?{text,runs}:{};
+    }
+    const api={width,height,pages,go,advance:()=>advance(1),previous:()=>advance(-1),play,
+      get state(){return {page:p,step:s,paused,playing:!!active.length&&!paused}},
+      get art(){return live},ready:()=>ready(live)};
+    const initial=location.hash.slice(1).split('-').map(n=>Number(n)-1);
+    if(pages[initial[0]]?.steps[initial[1]])go(...initial.slice(0,2));else go(0,0,false,false,true);
+    function download(blob,file){
+      const a=elem('a');a.href=URL.createObjectURL(blob);a.download=file;a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    }
+    async function manifest(){
+      const out={title,width,height,units:'design px',duration,hold,pages:[]};
+      const work=elem('div');work.style.cssText='position:fixed;left:-100000px;top:0;opacity:0;pointer-events:none';document.body.append(work);
+      try{
+        for(const page of pages){
+          const record={...page,steps:[]};out.pages.push(record);
+          for(const step of page.steps){
+            const art=scene(page.id,step);work.replaceChildren(art.host);await ready(art);
+            const box=art.sheet.getBoundingClientRect(), objects=[];
+            for(const [id,node] of art.layers){
+              const r=node.getBoundingClientRect(), css=getComputedStyle(node);
+              const geometry=[r.x-box.x,r.y-box.y,r.width,r.height].map(v=>Math.round(v*100)/100);
+              const styles={};
+              for(const k of ['fontFamily','fontSize','fontWeight','lineHeight','textAlign','color','backgroundColor',
+                'backgroundImage','opacity','zIndex','transform','transformOrigin','objectFit','objectPosition','backgroundPosition','backgroundSize','clipPath','border','borderRadius','boxShadow']){
+                styles[k]=css[k].replace(/url\(["']?data:[^)]*\)/g,'url(embedded)');
+              }
+              const src=node.getAttribute('src')||node.href?.baseVal;
+              const imageSize=node.localName==='img'?[node.naturalWidth,node.naturalHeight]:undefined;
+              objects.push({id,tag:node.localName,rect:geometry,parent:node.parentElement.closest('[data-layer]')?.dataset.layer,
+                ...layerText(node),imageSize,src:src?.startsWith('data:')?'embedded':src,styles});
+            }
+            record.steps.push({...step,objects});
+          }
+        }
+      }finally{work.remove()}
+      return out;
+    }
+    api.manifest=manifest;
+    ui('json').onclick=async()=>{
+      try{download(new Blob([JSON.stringify(await manifest(),null,2)],{type:'application/json'}),'layout.json')}
+      catch(err){tips('检查图片是否缺失，未导出完整参数。');console.error(err)}
+    };
+    ui('png').onclick=async()=>{
+      const art=live,name='page-'+pad(p+1)+'-step-'+pad(s+1)+'.png';
+      cancel();sync();
+      try{
+        await ready(art);
+        const sheet=art.sheet.cloneNode(true);
+        for(const img of sheet.querySelectorAll('img')){
+          if(img.src.startsWith('data:'))continue;
+          const file=await (await fetch(img.src)).blob();
+          img.src=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(file)});
+        }
+        const css=[...sheet.querySelectorAll('style')].map(el=>el.textContent).join('');
+        if(/url\(\s*["']?(?!data:|#)[^"')]/i.test(css)||sheet.querySelector('image[href]:not([href^="data:"])'))throw Error('需浏览器截图');
+        sheet.prepend(Object.assign(elem('style'),{textContent:artStyle}));
+        const xml=new XMLSerializer().serializeToString(sheet);
+        const image=new Image();
+        image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><foreignObject width="100%" height="100%">'+xml+'</foreignObject></svg>');
+        await image.decode();
+        const canvas=elem('canvas');canvas.width=width;canvas.height=height;
+        canvas.getContext('2d').drawImage(image,0,0);
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve));if(!blob)throw Error('PNG unavailable');
+        download(blob,name);
+      }catch(err){tips('此页引用外部资源或浏览器限制了截图，请用随附的 export.cjs 导出。');console.error(err)}
+    };
+    window.preview=api;return api;
+  }
+  return {mount,move,fade,wipe,focus};
+})();
+</script>
+<script>
+function add(id,html){
+ const t=document.createElement('template'); t.id=id;t.innerHTML=html;document.body.append(t)
+}
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const svg=(content,box="0 0 1600 900")=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'">'+content+'</svg>';
+const sky=svg(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#07383e"/><stop offset=".48" stop-color="#1b6f70"/><stop offset=".72" stop-color="#e3cba5"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g fill="#fdefcc">${repeat(65,i=>`<circle cx="${(73+i*137)%1600}" cy="${(167+i*i*37)%434}" r="${i%4===0?1.9:.9}"/>`)}</g>`);
+const disk=svg(`<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffae67"/><stop offset="1" stop-color="#f45b3e"/></linearGradient></defs>
+<g fill="none" stroke="#f8daab" opacity=".48">${[237,252,311].map(r=>`<circle cx="320" cy="320" r="${r}"/>`).join('')}</g><circle cx="320" cy="320" r="218" fill="url(#sun)"/>`,"0 0 640 640");
+const birds=svg(`<g stroke="#0b343b" stroke-width="5" stroke-linecap="round" fill="none">${[[9,52,.8],[175,10,.6],[260,69,1],[102,112,.5]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 12 Q28 9 41 25 Q52 3 82 0"/>`).join('')}</g>`,"0 0 360 145");
+const waves=svg(`<path fill="#497f7c" d="M0 480Q190 455 406 516T830 553Q1134 446 1310 470L1600 385V900H0Z"/>
+<path fill="#296769" d="M0 496Q233 489 449 545T884 581Q1170 457 1320 500L1600 430V900H0Z"/>
+<path fill="#a1c1ad" d="M0 592H1600V900H0Z"/>
+<g fill="#f6cf95">${repeat(60,i=>`<rect x="${952+(i*169)%316}" y="${596+(i*7)%100}" width="${12+i%6*13}" height="${1+i%3}"/>`)}</g>
+<path fill="#104d54" d="M0 527Q152 535 317 597T653 648Q751 647 954 676L1124 755H0Z"/>
+<path fill="#0b414a" d="M1600 476Q1500 483 1412 544L1382 549L1250 626L1059 687L1600 720Z"/>
+<path fill="#082f39" d="M0 572Q182 587 317 674T741 699Q942 665 1257 706Q1388 708 1600 600V900H0Z"/>
+<g fill="none" stroke="#8bbcaf" stroke-width="1.65" opacity=".66">${repeat(22,i=>`<path d="M-50 ${617+i*14} Q270 ${653+i*11} 493 ${737+i*12} T1042 ${741+i*9} T1750 ${683+i*13}"/>`)}</g>`);
+function cover(old){
+ return `<style>
+ .pk-sheet{background:#07383e;color:#fff1cd}
+ .pk-sheet>div{position:absolute;inset:0}
+ .sun{left:817px!important;top:91px!important;width:640px;height:640px}
+ .birds{left:927px!important;top:266px!important;width:360px;height:145px}
+ .titles{inset:218px auto auto 112px!important}
+ .serif{font-family:"Songti SC","STSong",serif;font-weight:bold}
+ .heading{font-size:158px;letter-spacing:9px;margin:20px 0 17px -6px}
+ .sub{font:italic 50px Georgia,serif;letter-spacing:1px}
+ .mark,.footer{display:flex;justify-content:space-between;align-items:center;font:500 22px system-ui;letter-spacing:5px}
+ .mark{inset:58px 75px auto!important;border-bottom:1.3px solid #ffeec983;padding-bottom:23px}
+ .footer{inset:auto 75px 50px!important;font-size:20px}
+ .seal{width:42px;height:42px;margin-right:20px;display:inline-block;vertical-align:middle}
+ </style>
+ <div data-layer="sky">${sky}</div>
+ <div class="sun" data-layer="sun">${disk}</div>
+ <div data-layer="sea">${waves}</div>
+ ${old?'':`<div class="birds" data-layer="birds">${birds}</div>
+ <div class="mark" data-layer="masthead"><span><span class="seal">${svg('<circle cx="21" cy="21" r="20" fill="none" stroke="currentColor"/><path d="M2 24 H40 M4 29 H38 M10 34 H32 M12 20 A9 9 0 1 1 30 20" fill="none" stroke="currentColor" stroke-width="2"/>','0 0 42 42')}</span>海岸观察</span><span>FIELD NOTES　/　01</span></div>
+ <div class="footer" data-layer="footer"><span>风景绘本　 ·　第一辑</span><span>01　—　02</span></div>`}
+ <div class="titles" data-layer="title"><div class="heading ${old?'':'serif'}">海岸手记</div>${old?'':'<div class="sub">Along the shore</div>'}</div>`
+}
+add('cover',cover(false)); add('unadorned',cover(true));
+const colors=[['#efab76','#fff0bf','#da5b3e','#9a4133'],['#98c7bd','#f9edc3','#347f7e','#16444d'],['#abbfdb','#f9df93','#556eab','#273f6a']];
+const land=[
+ ['M0 155 Q104 96 192 204 T440 148V400H0Z','M0 235 Q120 320 240 252 T440 237V400H0Z'],
+ ['M0 83L87 102 129 203 211 249 328 188 440 130V400H0Z','M0 170L105 234 155 302 320 287 364 142 440 94V400H0Z'],
+ ['M0 201L82 160 132 191 201 105 325 191 385 156 440 198V400H0Z','M0 270L80 235 132 277 240 211 335 255 440 214V400H0Z']
+];
+function tile(i){
+ const [a,b,c,d]=colors[i];
+ return svg(`<rect width="440" height="400" fill="${a}"/><circle cx="${[127,217,322][i]}" cy="102" r="64" fill="${b}"/>
+ <path fill="${c}" d="${land[i][0]}"/><path fill="${d}" d="${land[i][1]}"/>
+ <g fill="none" stroke="${b}" stroke-width="1.7">${repeat(9,j=>`<path d="M0 ${327+j*9} q55 ${-30+i*9} 110 0t110 0t110 0t110 0"/>`)}</g>`,'0 0 440 400')
+}
+add('catalog',`<style>
+ .pk-sheet{background:#f7f4e9;padding:70px 100px;color:#162932}
+ header{display:flex;align-items:center;justify-content:space-between;border-top:4px solid;padding-top:20px;letter-spacing:4px;font-size:22px}
+ h1{font-size:87px;letter-spacing:2px;line-height:1.2;margin:41px 0 65px}
+ .list{display:flex;justify-content:space-between}
+ article{width:440px}
+ .caption{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid;padding:25px 0 21px;font-weight:600;font-size:41px}
+ small{font:italic 30px Georgia}
+ </style><header data-layer="label"><span>COASTAL FORMS</span><span>海岸手记　/　02</span></header>
+ <h1 data-layer="title">三种海岸轮廓</h1><div class="list">${['沙湾','海崖','岬角'].map((name,i)=>`<article data-layer="panel${i}">${tile(i)}<div class="caption">${name}<small>${['Bay','Cliff','Cape'][i]}</small></div></article>`).join('')}</div>`);
+const {move,fade,wipe}=Preview;
+Preview.mount({hold:1550,duration:950,pages:[
+ {id:'cover',title:'海岸手记',before:'unadorned',thumbnail:0,steps:[
+  {label:'日出',layers:{title:wipe(100),birds:move(),sun:move()}},
+  {label:'飞鸟掠过',duration:1550,layers:{birds:move(-185,-73,1.08),sun:move(0,-55),title:wipe(100)}},
+  {label:'落日',duration:1900,layers:{birds:{...move(-525,-160,.58),...fade(0)},sun:move(0,240,.88),title:wipe(0,'right'),sky:fade(.45)}}
+ ]},
+ {id:'catalog',title:'三种海岸轮廓',thumbnail:0,transition:520,steps:[
+  {label:'并列'},...['沙湾','海崖','岬角'].map((label,i)=>({label,layers:Object.fromEntries([0,1,2].map(j=>['panel'+j,Preview.focus(j===i,j===i?-16:0)]))})),{label:'回看'}
+ ]}
+]});
+</script>
+</body>
+</html>
